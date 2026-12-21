@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챌린지 현황판</title>
+<style>
+body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f5f6f8;color:#1b1f24}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px}h2{margin-top:32px;font-size:20px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e6e8ec;font-size:14px;vertical-align:top}
+th{background:#eef1f5}footer{color:#5f6b7a;font-size:13px;margin-top:32px}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body><main>
+<h1>🏆 챌린지 현황판</h1>
+<p>공모전과 채용 지원을 한곳에서 관리합니다. 뮤즈와 피클이 함께 갱신합니다.</p>
+<div id="board">불러오는 중…</div>
+<footer id="foot"></footer>
+<script>
+fetch('/api/board').then(r=>r.json()).then(d=>{
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('board').innerHTML=d.sections.map(s=>
+   `<h2>${esc(s.title)}</h2><table><tr><th>항목</th><th>마감·발표</th><th>담당</th><th>상태</th></tr>`+
+   s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')+'</table>').join('');
+  document.getElementById('foot').textContent='마지막 갱신: '+d.updated+' · muse.yodikodi.shop';
+}).catch(()=>{document.getElementById('board').textContent='데이터를 불러오지 못했어요.'});
+</script></main></body></html>
